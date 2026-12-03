@@ -1,0 +1,24 @@
+
+# PhpStorm
+.idea/
+*.iml
+
+# PHP dependencies
+/vendor/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Temporary files and logs
+*.log
+*.tmp
+*.cache
+
+# Local configuration
+config.local.php
