@@ -154,16 +154,37 @@ try {
             respond(['error' => 'Invalid classification'], 422);
         }
 
-        try {
-            $occurred = new DateTimeImmutable((string) ($data['occurredAt'] ?? ''));
-        } catch (Exception) {
-            respond(['error' => 'Invalid incident time'], 422);
-        }
-        if ($occurred > new DateTimeImmutable('+1 minute')) {
+        if (
+            !isset($data['occurredAt']) ||
+            !is_string($data['occurredAt']) ||
+            trim($data['occurredAt']) === ''
+        ) {
             respond(['error' => 'Invalid incident time'], 422);
         }
 
-        $reference = 'CIR-' . gmdate('Y') . '-' . strtoupper(bin2hex(random_bytes(4)));
+        $date = DateTimeImmutable::createFromFormat(
+            '!Y-m-d\TH:i:s\Z',
+            $data['occurredAt'],
+            new DateTimeZone('UTC')
+        );
+
+        $errors = DateTimeImmutable::getLastErrors();
+
+        if (
+            $date === false ||
+            ($errors !== false &&
+                ($errors['warning_count'] > 0 || $errors['error_count'] > 0))
+        ) {
+            respond(['error' => 'Invalid incident time'], 422);
+        }
+
+        if ($date > new DateTimeImmutable('+1 minute')) {
+            respond(['error' => 'Invalid incident time'], 422);
+        }
+
+        $occurred = $date;
+
+        $reference = 'CIR-' . gmdate('Y') . '-' . strtoupper(bin2hex(random_bytes(8)));
         $db->beginTransaction();
         try {
             $statement = $db->prepare(
