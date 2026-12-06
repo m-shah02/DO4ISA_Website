@@ -1,4 +1,3 @@
-import rawSiteSettings from '../../../../../../Users/munsi/Downloads/Code Snippet/.figma/make/site.json'
 
 export type MakeSiteSettings = {
   title?: string
@@ -27,7 +26,14 @@ export type MakeSiteSettings = {
   }
 }
 
-export const makeSiteSettings = rawSiteSettings as MakeSiteSettings
+export const makeSiteSettings: MakeSiteSettings = {
+  title: 'CIRNET',
+  description: 'Cyber Incident Reporting Network',
+  language: 'en-GB',
+  robots: {
+    index: false,
+  },
+}
 
 export function sanitizeHtmlAttribute(value: string | undefined): string {
   return value?.replace(/[^a-zA-Z0-9_-]/g, '') || ''

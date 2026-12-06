@@ -1,4 +1,4 @@
-import { getPayload } from "@/lib/payload"
+import { getPayload } from 'payload'
 import config from "@payload-config"
 import type { Config } from "@/payload-types"
 

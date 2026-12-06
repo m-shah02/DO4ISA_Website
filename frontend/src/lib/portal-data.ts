@@ -1,7 +1,6 @@
 import 'server-only'
 
-import config from '@payload-config'
-import { getPayload } from '@/lib/payload'
+import { getPayloadClient } from '@/lib/payload'
 import type { User } from '@/payload-types'
 import {
   hasPhpBackend,
@@ -24,7 +23,7 @@ export async function listIncidents(
     return phpApi<{ docs: PortalIncident[]; totalDocs: number }>('/incidents', { token })
   }
 
-  const payload = await getPayload({ config })
+  const payload = await getPayloadClient()
   const result = await payload.find({
     collection: 'incidents',
     limit: 50,
@@ -53,7 +52,7 @@ export async function createIncident(
     })
   }
 
-  const payload = await getPayload({ config })
+  const payload = await getPayloadClient()
   const incident = await payload.create({
     collection: 'incidents',
     data: {

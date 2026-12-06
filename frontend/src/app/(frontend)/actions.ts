@@ -7,6 +7,11 @@ import { createIncident } from '@/lib/portal-data'
 export type FormState = {
   error?: string
   success?: string
+  fieldErrors?: Partial<Record<
+      'title' | 'category' | 'severity' | 'occurredAt' |
+      'description' | 'actionsTaken' | 'visibility',
+      string
+  >>
 }
 
 const categories = ['phishing', 'malware', 'access', 'data', 'availability', 'other'] as const
@@ -63,9 +68,10 @@ export async function logoutAction() {
   redirect('/')
 }
 
+
 export async function reportIncidentAction(
-  _state: FormState,
-  formData: FormData,
+    _state: FormState,
+    formData: FormData,
 ): Promise<FormState> {
   const user = await appAuth.currentUser()
   if (!user) return { error: 'Your session has expired. Sign in again.' }
@@ -78,32 +84,69 @@ export async function reportIncidentAction(
   const actionsTaken = text(formData, 'actionsTaken')
   const visibility = text(formData, 'visibility')
 
-  if (title.length < 5 || title.length > 120) return { error: 'Use a title between 5 and 120 characters.' }
-  if (!isOneOf(category, categories)) return { error: 'Choose a valid incident category.' }
-  if (!isOneOf(severity, severities)) return { error: 'Choose a valid severity.' }
-  if (!isOneOf(visibility, visibilities)) return { error: 'Choose a valid visibility.' }
-  if (description.length < 20 || description.length > 4000) {
-    return { error: 'Provide 20–4,000 characters of factual incident detail.' }
+  const fieldErrors: NonNullable<FormState['fieldErrors']> = {}
+
+  if (title.length < 5) {
+    fieldErrors.title = 'Title must contain at least 5 characters.'
+  } else if (title.length > 120) {
+    fieldErrors.title = 'Title cannot exceed 120 characters.'
   }
-  if (actionsTaken.length > 2000) return { error: 'Actions taken must be under 2,000 characters.' }
+
+  if (!isOneOf(category, categories)) {
+    fieldErrors.category = 'Please select a valid incident category.'
+  }
+
+  if (!isOneOf(severity, severities)) {
+    fieldErrors.severity = 'Please select a valid severity.'
+  }
+
+  if (!isOneOf(visibility, visibilities)) {
+    fieldErrors.visibility = 'Please select who can view this report.'
+  }
+
+  if (!description) {
+    fieldErrors.description = 'Please provide an incident description.'
+  } else if (description.length < 20) {
+    fieldErrors.description = 'Description must contain at least 20 characters.'
+  } else if (description.length > 4000) {
+    fieldErrors.description = 'Description cannot exceed 4,000 characters.'
+  }
+
+  if (actionsTaken.length > 2000) {
+    fieldErrors.actionsTaken = 'Actions taken cannot exceed 2,000 characters.'
+  }
 
   const occurred = new Date(occurredAt)
-  if (!occurredAt || Number.isNaN(occurred.getTime()) || occurred.getTime() > Date.now() + 60_000) {
-    return { error: 'Enter a valid incident time that is not in the future.' }
+
+  if (!occurredAt || Number.isNaN(occurred.getTime())) {
+    fieldErrors.occurredAt = 'Please enter a valid incident date and time.'
+  } else if (occurred.getTime() > Date.now() + 60_000) {
+    fieldErrors.occurredAt = 'Incident date and time cannot be in the future.'
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors }
   }
 
   try {
     const incident = await createIncident(user, {
       actionsTaken: actionsTaken || null,
-      category,
+      category: category as typeof categories[number],
       description,
       occurredAt: occurred.toISOString(),
-      severity,
+      severity: severity as typeof severities[number],
       title,
-      visibility,
+      visibility: visibility as typeof visibilities[number],
     }, await appAuth.sessionToken())
-    return { success: `Report ${incident.reference} was submitted securely.` }
-  } catch {
-    return { error: 'The report could not be saved. Review the fields and try again.' }
+
+    return {
+      success: `Report ${incident.reference} was submitted securely.`,
+    }
+  } catch (error) {
+    console.error('CIRNET incident submission failed:', error)
+
+    return {
+      error: 'The report could not be saved. Please try again.',
+    }
   }
 }

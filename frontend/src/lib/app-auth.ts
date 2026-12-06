@@ -1,8 +1,7 @@
 import 'server-only'
 
-import config from '@payload-config'
 import { cookies } from 'next/headers'
-import { getPayload } from '@/lib/payload'
+import { getPayloadClient } from '@/lib/payload'
 import type { User } from '@/payload-types'
 import { hasPhpBackend, phpApi, type PortalUser } from '@/lib/php-api'
 
@@ -23,7 +22,7 @@ export function createAppAuth(appUserCollection: 'users') {
         }
       }
 
-      const payload = await getPayload({ config })
+      const payload = await getPayloadClient()
       const authHeaders = new Headers({ Authorization: `JWT ${token}` })
       const { user } = await payload.auth({ headers: authHeaders })
 
@@ -41,7 +40,7 @@ export function createAppAuth(appUserCollection: 'users') {
         return result.user
       }
 
-      const payload = await getPayload({ config })
+      const payload = await getPayloadClient()
       const result = await payload.login({
         collection: appUserCollection,
         data: { username, password },
@@ -72,7 +71,7 @@ export function createAppAuth(appUserCollection: 'users') {
         return result.user
       }
 
-      const payload = await getPayload({ config })
+      const payload = await getPayloadClient()
       await payload.create({
         collection: appUserCollection,
         data: { ...input, role: 'reporter' },
