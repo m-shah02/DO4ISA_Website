@@ -4,7 +4,7 @@
 import { useActionState, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react'
-import { reportIncidentAction, type FormState } from '@/app/(frontend)/actions'
+import { reportIncidentAction } from '@/app/(frontend)/actions'
 
 type FormValues = {
   title: string
@@ -56,7 +56,7 @@ export function ReportForm() {
           onSubmit={() => setEdited(new Set())}
           className="space-y-8"
       >
-        <section className="rounded-2xl border border-white/8 bg-white/[.025] p-6 md:p-8">
+        <section className="rounded-2xl border border-white/8 bg-white/2.5 p-6 md:p-8">
           <div className="mb-7 flex items-start gap-4">
             <Step number="01" />
             <div>
@@ -137,7 +137,7 @@ export function ReportForm() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/8 bg-white/[.025] p-6 md:p-8">
+        <section className="rounded-2xl border border-white/8 bg-white/2.5 p-6 md:p-8">
           <div className="mb-7 flex items-start gap-4">
             <Step number="02" />
             <div>

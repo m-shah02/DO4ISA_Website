@@ -870,14 +870,6 @@ export interface UploadDropzoneWidget {
   };
   width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "auth".
- */
-export interface Auth {
-  [k: string]: unknown;
-}
-
 /** @internal Core Lexical types — see @payloadcms/richtext-lexical. */
 export type LexicalElementFormat = 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
 export type LexicalElementDirection = ('ltr' | 'rtl') | null;

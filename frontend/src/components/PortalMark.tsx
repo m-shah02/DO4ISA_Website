@@ -9,8 +9,9 @@ export function PortalMark({ compact = false }: { compact?: boolean }) {
       </span>
       {!compact && (
         <span>
-          <span className="block text-sm font-semibold tracking-wide text-white">Northstar CSIRT</span>
+          <span className="block text-sm font-semibold tracking-wide text-white">CIRNET</span>
           <span className="block text-[10px] font-medium uppercase tracking-[.22em] text-slate-500">Incident portal</span>
+          <span className="block text-[10px] font-medium uppercase tracking-[.22em] text-slate-500">by Northstar</span>
         </span>
       )}
     </div>

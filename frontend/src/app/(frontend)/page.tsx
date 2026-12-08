@@ -15,7 +15,7 @@ export default function HomePage() {
       <section className="relative">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_30%,rgba(52,211,153,.11),transparent_28%),radial-gradient(circle_at_15%_70%,rgba(56,189,248,.07),transparent_25%)]" />
         <div className="grid-lines absolute inset-0 opacity-30" />
-        <div className="relative mx-auto grid min-h-[720px] max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-[1.05fr_.95fr] lg:px-10">
+        <div className="relative mx-auto grid min-h-180 max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-[1.05fr_.95fr] lg:px-10">
           <div className="max-w-3xl">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/8 px-3.5 py-2 text-xs font-semibold uppercase tracking-[.16em] text-emerald-300">
               <span className="size-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(52,211,153,.9)]" /> Secure reporting channel
@@ -43,7 +43,7 @@ export default function HomePage() {
                   <span className="rounded-full bg-emerald-300/10 px-3 py-1 text-xs font-semibold text-emerald-300">Operational</span>
                 </div>
                 <div className="grid grid-cols-3 gap-3 py-6">
-                  {[['Open','08'],['High priority','02'],['Contained','14']].map(([label,value]) => <div className="rounded-xl border border-white/7 bg-white/[.025] p-4" key={label}><p className="text-2xl font-semibold text-white">{value}</p><p className="mt-1 text-xs text-slate-500">{label}</p></div>)}
+                  {[['Open','08'],['High priority','02'],['Contained','14']].map(([label,value]) => <div className="rounded-xl border border-white/7 bg-white/2.5 p-4" key={label}><p className="text-2xl font-semibold text-white">{value}</p><p className="mt-1 text-xs text-slate-500">{label}</p></div>)}
                 </div>
                 <div className="space-y-3">
                   {[['CIR-2025-04AF','Suspicious sign-in detected','Investigating','high'],['CIR-2025-7D12','Phishing email reported','Triaged','medium'],['CIR-2025-29BE','Lost encrypted device','Contained','low']].map(([id,title,status,level]) => <div className="flex items-center gap-4 rounded-xl border border-white/7 px-4 py-4" key={id}><span className={`size-2 rounded-full ${level === 'high' ? 'bg-rose-400' : level === 'medium' ? 'bg-amber-300' : 'bg-sky-300'}`} /><div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-white">{title}</p><p className="mt-1 font-mono text-[10px] text-slate-600">{id}</p></div><span className="text-xs text-slate-400">{status}</span></div>)}
