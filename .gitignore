@@ -22,3 +22,13 @@ Desktop.ini
 
 # Local configuration
 config.local.php
+
+# Node.js dependencies
+node_modules/
+
+# Next.js build output
+.next/
+
+# Build output
+out/
+dist/

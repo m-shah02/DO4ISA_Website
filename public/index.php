@@ -31,7 +31,7 @@ try {
 
         $algorithm = defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT;
         $hash = password_hash($password, $algorithm);
-        if ($hash === false) {
+        if (!$hash) {
             throw new RuntimeException('Password hashing failed');
         }
 

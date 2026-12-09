@@ -12,7 +12,7 @@ function env_required(string $name): string
 {
     $value = getenv($name);
     if ($value === false || trim($value) === '') {
-        throw new RuntimeException("Missing server configuration: {$name}");
+        throw new RuntimeException("Missing server configuration: $name");
     }
     return $value;
 }
@@ -27,7 +27,7 @@ function db(): PDO
     $host = env_required('DB_HOST');
     $port = getenv('DB_PORT') ?: '3306';
     $name = env_required('DB_NAME');
-    $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
+    $dsn = "mysql:host=$host;port=$port;dbname=$name;charset=utf8mb4";
     $connection = new PDO($dsn, env_required('DB_USER'), env_required('DB_PASSWORD'), [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -61,7 +61,7 @@ function text_field(array $data, string $name, int $min, int $max): string
     $value = isset($data[$name]) && is_string($data[$name]) ? trim($data[$name]) : '';
     $length = mb_strlen($value);
     if ($length < $min || $length > $max) {
-        respond(['error' => "Invalid {$name}"], 422);
+        respond(['error' => "Invalid $name"], 422);
     }
     return $value;
 }
